@@ -1,6 +1,13 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
-export const apiUrl = (path) => `${API_BASE}${path}`;
+export const apiUrl = (path = '') => {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  if (path.startsWith('/api') || path.startsWith('/uploads')) {
+    return `${API_BASE}${path}`;
+  }
+  return path;
+};
 
 export async function apiRequest(path, options = {}) {
   const { token, body, headers = {}, ...rest } = options;

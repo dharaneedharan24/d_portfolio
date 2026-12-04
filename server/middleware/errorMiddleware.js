@@ -13,6 +13,12 @@ export const errorHandler = (err, _req, res, _next) => {
     });
   }
 
+  if (err.name === 'CastError') {
+    return res.status(400).json({
+      message: 'Invalid resource identifier.',
+    });
+  }
+
   if (err.name === 'ValidationError') {
     const errors = Object.values(err.errors).map((item) => item.message);
     return res.status(400).json({

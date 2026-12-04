@@ -227,7 +227,7 @@ export function HeroSection({ profile }) {
         >
           <MagneticCard maxShift={5} maxTilt={5}>
             <ProfilePortrait
-              src={profile?.photoUrl || '/images/profile.jpg'}
+              src={profile?.photoUrl ? apiUrl(profile.photoUrl) : '/images/profile.jpg'}
               alt={fullName}
               variant="hero"
             />

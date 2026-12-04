@@ -3,6 +3,7 @@ import { BookOpen, Cpu, GraduationCap, MapPin, Terminal } from 'lucide-react';
 import { SectionHeader } from '../common/SectionHeader.jsx';
 import { ProfilePortrait } from '../common/ProfilePortrait.jsx';
 import { MagneticCard } from '../effects/MagneticCard.jsx';
+import { apiUrl } from '../../api/client.js';
 
 export function AboutSection({ profile }) {
   const college = profile?.college || {};
@@ -33,7 +34,7 @@ export function AboutSection({ profile }) {
           >
             <MagneticCard maxShift={4} maxTilt={5}>
               <ProfilePortrait
-                src={profile?.photoUrl || '/images/profile.jpg'}
+                src={profile?.photoUrl ? apiUrl(profile.photoUrl) : '/images/profile.jpg'}
                 alt={profile?.fullName || 'Dharaneedharan B'}
                 variant="about"
               />
