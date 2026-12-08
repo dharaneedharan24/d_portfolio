@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 
 export function ProfilePortrait({
@@ -8,6 +8,10 @@ export function ProfilePortrait({
   className = '',
 }) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   const cropClasses =
     variant === 'hero'
@@ -31,7 +35,7 @@ export function ProfilePortrait({
         <span className="pointer-events-none absolute bottom-3 right-3 z-20 h-4 w-4 border-b-2 border-r-2 border-[#E30B5C]" />
 
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#002414]">
-          {!failed ? (
+          {src && !failed ? (
             <img
               src={src}
               alt={alt}
@@ -48,11 +52,8 @@ export function ProfilePortrait({
               <p className="font-mono-tech text-xs uppercase tracking-widest text-[#F7E7CE]">
                 DHARANEEDHARAN B
               </p>
-              <p className="mt-2 max-w-[210px] text-xs leading-relaxed text-[#F7E7CE]/65">
-                Place your photo at{' '}
-                <code className="rounded bg-[#002b18] px-1.5 py-0.5 text-[#F7E7CE]">
-                  public/images/profile.jpg
-                </code>
+              <p className="mt-2 max-w-[220px] text-xs leading-relaxed text-[#F7E7CE]/70">
+                B.E. Computer Science Engineering • Full-Stack Developer
               </p>
             </div>
           )}

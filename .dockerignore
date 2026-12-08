@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules
+client/node_modules
+server/node_modules
+dist
+client/dist
+.vite
+client/.vite
+.cache
+coverage
+
+# Git & editor files
+.git
+.gitignore
+.vscode
+.idea
+*.log
+
+# Environment secrets (never bake .env into container images)
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+
+# Local runtime uploads
+server/uploads/*
+!server/uploads/.gitkeep

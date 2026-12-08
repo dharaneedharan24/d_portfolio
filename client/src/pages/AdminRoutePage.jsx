@@ -85,12 +85,18 @@ export function AdminRoutePage() {
     const init = async () => {
       try {
         setLoading(true);
+        setAuthError('');
         await loadDashboard(token);
-      } catch {
+      } catch (error) {
         if (!cancelled) {
-          sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-          setToken('');
-          setAdminUser(null);
+          if (error.status === 401 || error.status === 403) {
+            sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+            setToken('');
+            setAdminUser(null);
+            setAuthError(error.message || 'Session expired. Please sign in again.');
+          } else {
+            setAuthError(error.message || 'Unable to load admin dashboard.');
+          }
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -111,7 +117,7 @@ export function AdminRoutePage() {
       setSubmitting(true);
       const res = await apiRequest('/api/auth/login', {
         method: 'POST',
-        body: { email, password },
+        body: { email: email.trim(), password },
       });
       sessionStorage.setItem(TOKEN_STORAGE_KEY, res.token);
       setToken(res.token);

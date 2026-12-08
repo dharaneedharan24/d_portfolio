@@ -28,20 +28,22 @@ const createUploader = ({ allowedMimes, allowedExts, maxSizeBytes }) =>
     },
   });
 
+const IS_VERCEL = Boolean(process.env.VERCEL);
+
 export const uploadImage = createUploader({
   allowedMimes: IMAGE_MIME_TYPES,
   allowedExts: IMAGE_EXTENSIONS,
-  maxSizeBytes: 5 * 1024 * 1024,
+  maxSizeBytes: (IS_VERCEL ? 4 : 5) * 1024 * 1024,
 });
 
 export const uploadCertificateFile = createUploader({
   allowedMimes: DOC_MIME_TYPES,
   allowedExts: DOC_EXTENSIONS,
-  maxSizeBytes: 10 * 1024 * 1024,
+  maxSizeBytes: (IS_VERCEL ? 4 : 10) * 1024 * 1024,
 });
 
 export const uploadResumeFile = createUploader({
   allowedMimes: PDF_MIME_TYPES,
   allowedExts: PDF_EXTENSIONS,
-  maxSizeBytes: 10 * 1024 * 1024,
+  maxSizeBytes: (IS_VERCEL ? 4 : 10) * 1024 * 1024,
 });
