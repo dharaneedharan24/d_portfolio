@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
   "functions": {
-    "api/**/*.mjs": {
+    "server/server.js": {
       "maxDuration": 30
     }
   },
