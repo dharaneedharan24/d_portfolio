@@ -13,7 +13,7 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ message: 'Authentication token missing.' });
     }
 
-    const secret = process.env.JWT_SECRET;
+    const secret = process.env.JWT_SECRET?.trim();
     if (!secret) {
       return res.status(500).json({ message: 'Server authentication is not configured.' });
     }

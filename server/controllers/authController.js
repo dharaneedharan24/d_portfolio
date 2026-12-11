@@ -3,12 +3,14 @@ import validator from 'validator';
 import { User } from '../models/User.js';
 
 const signToken = (userId) => {
-  const secret = process.env.JWT_SECRET;
+  const secret = process.env.JWT_SECRET?.trim();
   if (!secret) {
-    throw new Error('JWT_SECRET environment variable is not configured.');
+    const err = new Error('JWT_SECRET environment variable is not configured.');
+    err.statusCode = 500;
+    throw err;
   }
   return jwt.sign({ id: userId }, secret, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+    expiresIn: process.env.JWT_EXPIRES_IN?.trim() || '7d',
   });
 };
 
@@ -22,7 +24,12 @@ export const loginAdmin = async (req, res, next) => {
     }
 
     const user = await User.findOne({ email }).select('+password');
-    if (!user || !(await user.comparePassword(password))) {
+    if (!user) {
+      return res.status(401).json({ message: 'Invalid credentials.' });
+    }
+
+    const isPasswordValid = await user.comparePassword(password);
+    if (!isPasswordValid) {
       return res.status(401).json({ message: 'Invalid credentials.' });
     }
 
