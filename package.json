@@ -12,11 +12,15 @@
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "dev": "npx concurrently -n \"API,WEB\" -c \"green,cyan\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "preview": "npx concurrently -n \"API,WEB\" -c \"green,cyan\" \"npm run start --prefix server\" \"npm run preview --prefix client\"",
     "seed": "npm run seed --prefix server",
     "build": "npm run build --prefix client",
     "start": "npm run start --prefix server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1"
   }
 }

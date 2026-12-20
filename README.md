@@ -73,6 +73,12 @@ D_Portfolio/
    npm start
    ```
 
+   To inspect the Vite production build while keeping the API available, use:
+   ```bash
+   npm run preview
+   ```
+   This starts the API on port `5000` and the preview site on Vite's preview port; `/api/*` requests are forwarded to the API.
+
 ## Google Cloud Run Deployment (Single-Service Architecture)
 
 The root [Dockerfile](Dockerfile) builds `client/dist` and runs `server/server.js` listening on `0.0.0.0:${PORT}` (default `8080`), serving both the React SPA and `/api/*` from the same Cloud Run origin so cross-origin CORS issues are eliminated.
@@ -100,6 +106,10 @@ gcloud run deploy dharaneedharan-portfolio \
   --port 8080 \
   --set-env-vars NODE_ENV=production,TRUST_PROXY=1,SERVE_CLIENT=true
 ```
+
+## Vercel deployment
+
+Deploy this repository from its root (`D_Portfolio`), not from `client/`. The root `vercel.json` builds the client and exposes the Express application through `api/[...path].mjs`, so requests such as `POST /api/auth/login` reach the serverless API instead of being rewritten to the React app. Set the server environment variables from `server/.env.example` in the Vercel project, then redeploy.
 
 ## Health Check & Logs
 
